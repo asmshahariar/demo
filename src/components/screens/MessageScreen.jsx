@@ -7,9 +7,11 @@ export default function MessageScreen({ onNext }) {
 
     const greeting = "To my favorite person,";
 
-    const mainMessage = `I wanted to write this down because sometimes just saying it isn't enough. You need to know exactly how important you are to me.
-Before you came along, things were fine. But with you? Everything is just brighter. Your laugh is my favorite sound, and your presence is my absolute safest space.
-I know life gets crazy, but I see you. I see how hard you try and how beautiful your soul genuinely is. You are the heartbeat of my happiest days.`;
+    const mainMessage = `I'm so sorry about yesterday. I hate that we fought, and I hate even more that I've been left wondering if you're okay. You mean everything to me, and the thought of you being upset because of me breaks my heart.
+
+I know I was wrong, and I wish I could take back the hurtful words I said. You deserve so much better than that. You're the most important person in my life, and I promise to do better - to listen more, to understand you better, to love you the way you deserve to be loved.
+
+Please forgive me. I miss you already, and I can't wait to make this right. You are my everything, and I love you more than words can say.`;
 
     const signOff = "Yours entirely, always.";
 

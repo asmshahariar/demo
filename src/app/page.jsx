@@ -1,20 +1,29 @@
 "use client"
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import IntroScreen from '@/components/screens/IntroScreen';
 import StarScreen from '@/components/screens/StarScreen';
+import MemorySlideshow from '@/components/screens/MemorySlideshow';
 import MessageScreen from '@/components/screens/MessageScreen';
 import OutroScreen from '@/components/screens/OutroScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState(0);
+  const audioRef = useRef(null);
+
+  const playMusic = () => {
+    if (audioRef.current) {
+      audioRef.current.play();
+    }
+  };
 
   const screens = [
-    <IntroScreen key="screen-0" onNext={() => setCurrentScreen(1)} />,
+    <IntroScreen key="screen-0" onNext={() => { playMusic(); setCurrentScreen(1); }} />,
     <StarScreen key="screen-1" onNext={() => setCurrentScreen(2)} />,
-    <MessageScreen key="screen-2" onNext={() => setCurrentScreen(3)} />,
-    <OutroScreen key="screen-3" />
+    <MemorySlideshow key="screen-2" onNext={() => setCurrentScreen(3)} />,
+    <MessageScreen key="screen-3" onNext={() => setCurrentScreen(4)} />,
+    <OutroScreen key="screen-4" />
   ];
 
   return (
@@ -26,6 +35,9 @@ export default function App() {
         </AnimatePresence>
       </main>
 
+      {/* Background Music */}
+      <audio ref={audioRef} src="/background-music.mp3" loop />
+
       {/* Watermark */}
       <motion.div
         initial={{ x: 100, opacity: 0 }}
@@ -35,7 +47,7 @@ export default function App() {
           delay: 0.5,
         }}
         className="fixed bottom-4 right-4 text-sm text-white/40 pointer-events-none z-50 font-light">
-        @anujbuilds
+        @shahariar
       </motion.div>
 
     </div>
